@@ -74,29 +74,18 @@ def RotateAmount(rot:Rotation) -> int:
 def GetDialNumber(start:int, amount:int) -> int:
     global clickAmount
 
-    val = start + amount
-    startVal = val
-    usedLeftClick = start == 0
-
-    if val == 0:
-        clickAmount+=1
-        print("Click start 0")
-    while (1==1):
-        if val<0:
-            val+=100
-            if not usedLeftClick:
-                print("Click going right")
-                clickAmount+=1
-                usedLeftClick = False
-        elif val>99:
-            val-=100
-            print("Click going left")
-            clickAmount+=1
-        else:
-            if val==0:
-                print("0")
-            print(str(start)+" Add "+str(amount)+" = "+str(startVal)+" -> "+str(val))
-            return val
+    mod = (start + amount) % 100
+    turns = (start + amount) / 100
+    turns = turns.__floor__()
+    
+    if mod==0 and turns<1:
+        clickAmount += 1    
+    if start==0 and turns<0:
+        clickAmount -= 1
+        
+    turns = turns.__floor__()
+    clickAmount += turns.__abs__()
+    return mod
 
 
 
@@ -107,5 +96,6 @@ if __name__ == "__main__":
     for n in textOpen:
         Rotations.append(MapLineToRotations(n))
     for m in Rotations:
-        currentRotation = GetDialNumber(currentRotation,RotateAmount(m))
+        currentRotation = GetDialNumber(currentRotation, RotateAmount(m))
+        #print(currentRotation)
     print("0 Count = "+str(clickAmount))
