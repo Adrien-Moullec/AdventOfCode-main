@@ -1,0 +1,68 @@
+#Had to look up answer for part one
+
+import re
+from collections import namedtuple
+import os
+
+# Basic Elememts
+
+# * => repeat the preceding character x (0-> infinite) times. ab*c could be abc,ac,abbc,abbbbc
+# + => * but repeat x (1->infinite) times.
+# {x} and {x,y} => repeat minimum of x times, maximum of y.
+# . => Wildcard character. .* means any character can be used any amount of times.
+# ? => optional character. docx? means x might not be there
+# ^ => match must start at the beginning of a string. ^/d{3} will match with 901 in 901-1423
+# $ => Must match at the end of a string. ^/d{4}=1423 in 901-1423.
+
+
+# Character Classes:
+
+#\s: matches any whitespace characters such as space and tab.
+#\S: matches any non-whitespace characters.
+#\d: matches any digit character.
+#\D: matches any non-digit characters.
+#\w : matches any word character (basically alpha-numeric)
+#\W: matches any non-word character.
+#\b: matches any word boundary (this would include spaces, dashes, commas, semi-colons, etc.
+#[set_of_characters]: Matches any single character in set_of_characters. By default, the match is case-sensitive.
+
+
+# Set of Characters Examples
+
+# [abc] => match characters in any string.
+# [^abc] => match characters that aren't a,b,c in any string.
+# [first-last] match any single character in a range. [a-zA-Z] matches any letter.
+# Use \ for the actual '+' and '.' characters. \d+[\+-x\*]\d+ will match patterns like "2+2" and "3*9" in "(2+2) * 3*9".
+# () Grouping characters to act as a block. ([A-Z]\w+). Any uppercase then any character.
+# | => Match if statement. th(e|is|at) matches the, this, that.
+# \n backreference => repeat previous (---) expression n times.
+# ( ?# comment ) 
+# # => comment
+# ?P<N>_ => shows 'N' : 'result' when groupdict() is used.
+
+# Functions
+
+# result = re.search (r'\d+', 'The price is 100 dollars') #output: 100
+# result = re.match(r'\d+', 'The price is 100 dollars') #output: 100
+# print(result.group())
+# result = re.findall(r'\d+', 'The price is 100 dollars and 200 cents') #output: ['100','200']
+# re.split(r'\s+', 'The rain in Spain') # Output: ['The', 'rain', 'in', 'Spain']
+# re.sub(r'\s+', '-', 'The rain in Spain') # Output: 'The-rain-in-Spain'
+# re_compiled re.compile(---) => re_compiled can save rules.
+
+
+# r'(?P<Username>\w+)@(?P<Website>\w+)\.(?P<Domain>\w+)'.groupdict() => {'Username': 'jon', 'Website': 'geekforgeeks', 'Domain': 'org'}
+# \b\d{4}-\d{2}-\d{2}\b => Read YYYY-MM-DD
+# \b\d{5}\b => 5 digit number
+
+textOpen = open(os.path.dirname(os.path.realpath(__file__))+'/Values.txt','r').readlines()
+
+#re_ = re.compile(r"Button (?P<button>[AB]): X\+(?P<x>\d+), Y\+(?P<y>\d+)")
+re_rotation = re.compile(r"(?P<Direction>([LR])")
+ 
+Button = namedtuple("Button", ["name", "x", "y", "cost"])
+Prize = namedtuple("Prize", ["x", "y"])
+Machine = namedtuple("Machine", ["A", "B", "prize"])
+
+def MapRotations():
+    pass
