@@ -11,8 +11,8 @@ import os
 # {x} and {x,y} => repeat minimum of x times, maximum of y.
 # . => Wildcard character. .* means any character can be used any amount of times.
 # ? => optional character. docx? means x might not be there
-# ^ => match must start at the beginning of a string. ^/d{3} will match with 901 in 901-1423
-# $ => Must match at the end of a string. ^/d{4}=1423 in 901-1423.
+# ^ => match must start at the beginning of a string. ^\d{3} will match with 901 in 901-1423
+# $ => Must match at the end of a string. ^\d{4}=1423 in 901-1423.
 
 
 # Character Classes:
@@ -57,12 +57,31 @@ import os
 
 textOpen = open(os.path.dirname(os.path.realpath(__file__))+'/Values.txt','r').readlines()
 
-#re_ = re.compile(r"Button (?P<button>[AB]): X\+(?P<x>\d+), Y\+(?P<y>\d+)")
-re_rotation = re.compile(r"(?P<Direction>([LR])")
- 
-Button = namedtuple("Button", ["name", "x", "y", "cost"])
-Prize = namedtuple("Prize", ["x", "y"])
-Machine = namedtuple("Machine", ["A", "B", "prize"])
+re_rotation = re.compile(r"(?P<direction>[LR])(?P<amount>\d+)") 
+Rotation = namedtuple("Rotation",["Direction","Amount"])
 
-def MapRotations():
-    pass
+def MapLineToRotations(line:str) -> Rotation:
+    rot = re.match(re_rotation, line).groupdict()
+    return Rotation(rot["direction"],int(rot["amount"]))
+
+def RotateAmount(rot:Rotation) -> int:
+    if (rot.Direction == "R"):
+        return rot.Amount
+    else:
+        return rot.Amount * -1
+
+
+if __name__ == "__main__":
+    Rotations = []
+    currentRotation : int = 50
+    zeroCount : int = 0
+    for n in textOpen:
+        Rotations.append(MapLineToRotations(n))
+    for m in Rotations:
+        currentRotation += RotateAmount(m)
+        if currentRotation < 0: currentRotation += 100
+        if currentRotation > 99: currentRotation -= 100
+        print(currentRotation)
+        if (currentRotation == 0):
+            zeroCount += 1
+    print("0 Count = "+str(zeroCount))
