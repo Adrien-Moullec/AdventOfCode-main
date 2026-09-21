@@ -1,0 +1,20 @@
+d -> a
+5 -> b
+NOT d -> c
+NOT 9 -> d
+a AND b -> e
+a AND 5 -> f
+5 AND b -> g
+5 AND 5 -> h
+a OR b -> i
+a OR 5 -> j
+5 OR b -> k
+5 OR 5 -> l
+f RSHIFT g -> m
+1 RSHIFT g -> n
+f RSHIFT 1 -> o
+1 RSHIFT 1 -> p
+f LSHIFT g -> q
+f LSHIFT 2 -> r
+2 LSHIFT g -> s
+2 LSHIFT 2 -> t
