@@ -13,6 +13,7 @@ from typing import overload, Literal
 from functools import reduce
 from typing import Callable
 from abc import ABC, abstractmethod
+from multimethod import multimethod
 
 whatClassHere: list[Callable[[type], None]]
 
